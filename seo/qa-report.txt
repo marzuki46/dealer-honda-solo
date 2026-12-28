@@ -1,0 +1,36 @@
+QA — 28 Dec 2026
+20 index pages, 404 utility excluded. Word count includes H1, hero editorial intro and article sections/specs/FAQ; excludes nav, footer, cards and TOC.
+page | words | anchor_count | main_image_count | JSON-LD graph node count
+index.html | 944 | 80 | 8 | 4
+kredit-motor-honda/index.html | 945 | 60 | 5 | 6
+lokasi-dealer/index.html | 931 | 55 | 1 | 5
+motor-honda/beat/index.html | 991 | 67 | 3 | 6
+motor-honda/cbr/index.html | 958 | 66 | 3 | 6
+motor-honda/index.html | 911 | 70 | 8 | 6
+motor-honda/pcx/index.html | 967 | 65 | 3 | 6
+motor-honda/scoopy/index.html | 980 | 67 | 3 | 6
+motor-honda/supra-x/index.html | 965 | 69 | 3 | 6
+motor-honda/vario-125/index.html | 959 | 69 | 3 | 6
+motor-honda/vario-160/index.html | 974 | 65 | 3 | 6
+pembelian-cash/index.html | 950 | 57 | 5 | 6
+wilayah/boyolali/index.html | 911 | 71 | 5 | 6
+wilayah/index.html | 927 | 63 | 1 | 6
+wilayah/karanganyar/index.html | 908 | 71 | 5 | 6
+wilayah/klaten/index.html | 941 | 71 | 5 | 6
+wilayah/solo/index.html | 983 | 71 | 5 | 6
+wilayah/sragen/index.html | 922 | 71 | 5 | 6
+wilayah/sukoharjo/index.html | 917 | 71 | 5 | 6
+wilayah/wonogiri/index.html | 913 | 71 | 5 | 6
+
+Errors: []
+Text similarity: top 5 pairwise 5-word shingle Jaccard ratios (not a plagiarism or Google ranking metric).
+1.40% motor-honda/beat/index.html vs motor-honda/scoopy/index.html
+1.05% lokasi-dealer/index.html vs wilayah/sukoharjo/index.html
+0.74% motor-honda/cbr/index.html vs motor-honda/supra-x/index.html
+0.74% index.html vs wilayah/solo/index.html
+0.74% motor-honda/pcx/index.html vs motor-honda/vario-125/index.html
+
+Production URL configuration tested at a sample GitHub Project Pages subpath: all 20 canonical and JSON-LD URLs generated; sitemap has 20 URLs; user URL still required at deployment (workflow automatically obtains it).
+Browser visual rendering: NOT RUN — Chromium executable unavailable; browser download returned HTTP 403. CSS responsive breakpoints and markup are implemented; mobile/desktop visual appearance, CWV and live Google rich result validation must be checked after publishing. Google Maps source embed is supplied by user and lazy; remote availability not guaranteed.
+
+Local static HTTP server test: 20/20 index pages returned HTTP 200.

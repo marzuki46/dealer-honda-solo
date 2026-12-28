@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://marzuki46.github.io/dealer-honda-solo/sitemap.xml
+# URL sitemap dibuat otomatis ketika URL publik ditentukan.

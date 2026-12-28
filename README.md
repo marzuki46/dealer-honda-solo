@@ -1,52 +1,77 @@
-# Website Sales Motor Honda Soloraya — Mas Yusuf
+# Sales Motor Honda Soloraya — Mas Yusuf (v2.0)
 
-Static SEO-oriented multi-page website with semantic HTML, custom CSS, native HTML FAQ details, internal SILO links, JSON-LD LocalBusiness, embedded Google Maps (lazy), and WhatsApp CTAs. No JavaScript needed for layout, navigation or SEO content.
+Website HTML/CSS statis, responsive, content-first, tanpa JavaScript untuk navigasi, tampilan atau konten SEO. Tersedia 20 halaman indexable serta satu 404 utility noindex. Seluruh halaman indexable berisi minimal 900 kata editorial berdasarkan QA (lihat seo/qa-report.txt). Seluruh link lokal relatif sehingga dapat dijalankan pada root domain maupun GitHub Project Pages.
 
-## Pages
+## Cara publish paling mudah (disarankan): GitHub Actions
 
-- `/`: homepage / Soloraya commercial landing page.
-- `/wilayah/`: area hub and `/wilayah/{solo,klaten,sragen,karanganyar,sukoharjo,wonogiri,boyolali}/` city landing pages.
-- `/pembelian-cash/` and `/kredit-motor-honda/`: commercial silo hubs.
-- `/motor-honda/`: model hub and six supporting model pages.
-- `/lokasi-dealer/`: address, hours, Google Maps embed.
+1. Ekstrak ZIP. Pindahkan **seluruh isi** ke root repository GitHub, termasuk folder tersembunyi .github dan file .nojekyll. Gunakan branch main.
+2. Di GitHub buka Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+3. Push ke main, atau jalankan workflow "Deploy static website to GitHub Pages" dari tab Actions.
+4. Workflow resmi menggunakan configure-pages untuk memperoleh base_url dan menyiapkan HTML production di _site. Canonical, OG URL/image, JSON-LD URL/ID, sitemap.xml, robots.txt dan URL beranda pada 404 otomatis menggunakan URL final. Workflow mempublikasikan hanya file website, bukan dokumen pengembangan dan riset.
+5. Setelah berhasil, buka website dan sitemap.xml melalui URL publik dan submit ke Search Console. Gunakan URL prefix property (terutama project repository path) jika tidak punya akses verifikasi domain. Pada Project Pages, robots.txt di subpath bukan file robots.txt root origin; tetap submit sitemap melalui Search Console.
 
-## Deployment
+Dokumentasi GitHub: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 
-**Live URL:** `https://marzuki46.github.io/dealer-honda-solo/`
-(GitHub Project Pages from branch `main`, folder `/`.)
+## Alternatif: branch deployment / hosting statis
 
-The site is already finalized for that URL: `deploy_config.py https://marzuki46.github.io/dealer-honda-solo/` has been applied, so canonical URLs, Open Graph/Twitter tags, repository-aware internal links, `sitemap.xml`, and `robots.txt` are in place.
+Pada salinan bersih, jalankan:
 
-If the final URL ever changes, run the script again **from a clean original copy** (or on this repo — it detects the previous base URL and rewrites canonicals, schema URLs, and link prefixes):
+    python tools/configure.py https://USERNAME.github.io/NAMA-REPO/ --output _site
 
-```sh
-python deploy_config.py https://username.github.io/repository/
-```
+Atau custom domain:
 
-After deploying, submit `https://marzuki46.github.io/dealer-honda-solo/sitemap.xml` in Google Search Console. Note that for Project Pages, GitHub only reads `robots.txt` from the domain root (`https://marzuki46.github.io/robots.txt`), so the `robots.txt` inside this repository is informational; it does not block anything and the sitemap should be submitted manually.
+    python tools/configure.py https://domain-anda.com/ --output _site
 
-## SEO & structured data notes
+Publikasikan **isi _site** ke root repo atau direktori hosting pilihan; jangan upload folder _site sebagai subfolder bila ingin URL root. Pengaktifan Pages melalui branch dilakukan dari Settings → Pages → Deploy from a branch → main / root. Alternatifnya, jalankan python tools/configure.py URL --in-place pada salinan bersih, lalu upload semua file website yang telah dikonfigurasi. Jangan mengganti URL produksi pada salinan yang sudah difinalisasi; kembali ke salinan sumber relatif. Default ZIP belum berisi canonical/sitemap dengan domain palsu. Tidak ada placeholder SEO yang akan menjadi URL publik jika memakai workflow.
 
-- Indexable pages: 19 (`index.html` pages only). `404.html` is `noindex,follow`, excluded from the sitemap, and its links use the repository prefix.
-- Every index page: unique title (42–56 chars), unique meta description (123–149 chars), one H1, self-referencing canonical, `robots index,follow`, Open Graph + Twitter Card, and a 1200×630 `assets/og-image.png`.
-- JSON-LD (`#seo-schema`):
-  - Homepage: `WebSite`, `AutoDealer` (name, phone, address, geo, opening hours, area served, employee), `WebPage`, `FAQPage`.
-  - Hub pages (`/wilayah/`, `/motor-honda/`): `CollectionPage` + `BreadcrumbList` + `ItemList`.
-  - `/lokasi-dealer/`: `ContactPage` + `BreadcrumbList` (linked to the dealer entity).
-  - Model, area, cash, and credit pages: `WebPage` + `BreadcrumbList`, plus `FAQPage` where the visible FAQ exists (15 pages).
-- All WhatsApp CTAs use `wa.me/6281393547004` (0813-9354-7004). The developer footer link uses its own number (`6282213028718`).
-- No JavaScript is needed for layout, navigation, or SEO content; CSS is one small local file, images are absent by design (only the SVG favicon and OG image), and the Google Maps iframe is lazy-loaded.
-- No fake price/DP/payment amounts, reviews, inventory or approvals are promised.
-- Area pages state that there is **one physical dealership** in Cemani, Grogol, Sukoharjo; other areas are served by consultations.
-- Company identifiers and Honda marks are not used as trademarks/endorsements; sales info disclaimer included.
-- Add verified unit photos with descriptive `alt` and local OTR price lists when available. Clarify dealership branding authorization with management.
-- Product and area content should be enriched from actual delivery/service facts; the 7 area pages and 6 model pages currently share a strong template, so add unique local/model details over time to reduce near-duplicate risk.
-- All CTA WhatsApp links go to Mas Yusuf. Footer developer link and WA are independent.
-- The Google Maps embed is exactly from the request; external map can load third-party resources.
+## Preview lokal
 
-## User details
+    python -m http.server 8080
 
-Sales: Mas Yusuf / `081393547004`.
-Dealer: Jl. Sidomukti No.69, Cemani, Kec. Grogol, Kabupaten Sukoharjo, Jawa Tengah 57552.
-Mon–Sun 08:00–17:00 WIB. WhatsApp messages can be sent 24 hours; response depends on availability.
-Design: https://trimarzuki.my.id / https://juki.eu.org / `082213028718`.
+Buka http://localhost:8080/. Gunakan server lokal agar path folder index.html ditangani seperti hosting (double-click file index.html tidak setara dengan server). Tidak diperlukan npm, PHP, database, atau JS framework. Google Maps menggunakan iframe lazy dari alamat yang diberikan.
+
+## Halaman dan struktur SILO
+
+- Beranda: motor Honda Soloraya → hub wilayah, katalog, cash, kredit, kontak.
+- wilayah/ → solo/, klaten/, sragen/, karanganyar/, sukoharjo/, wonogiri/, boyolali/. Setiap child kembali ke hub dan menuju produk lokal relevan.
+- motor-honda/ → beat/, scoopy/, vario-125/, vario-160/, pcx/, supra-x/, cbr/. Masing-masing child kembali ke katalog, produk pembanding, wilayah dengan relevansi, cash dan kredit.
+- pembelian-cash/, kredit-motor-honda/: hub transaksi untuk semua wilayah.
+- lokasi-dealer/: alamat, jam operasional dan peta.
+- 404.html utility noindex, bukan landing page.
+
+Fitur SEO: satu H1, title/description unik, lang=id, author, tanggal diperbarui terlihat (`article-meta`), breadcrumb, sitemap dengan `lastmod`, llms.txt, JSON-LD AutoDealer/LocalBusiness + Person + WebSite + WebPage/CollectionPage/ContactPage + FAQPage yang sesuai FAQ terlihat; Service pada wilayah, cash dan kredit; Product pada halaman model; ItemList pada hub; BreadcrumbList pada halaman di bawah beranda.
+
+Pembaruan SEO v2.1:
+- Open Graph lengkap: `og:site_name`, `og:locale`, `og:image` 1200×630 JPEG per halaman, `og:image:type/width/height/alt`; Twitter Card lengkap (`twitter:title/description/image/image:alt`).
+- Structured data diperkaya: `AutoDealer` + `LocalBusiness`, `image`, `logo`, `geo`, `hasMap`, `currenciesAccepted`, `employee`/`Person` Mas Yusuf, `datePublished`/`dateModified`, `primaryImageOfPage`, `author`; Product memakai `image` ganda dan `item` untuk ListItem.
+- Gambar responsif: varian WebP 480/800/1200px + `srcset`/`sizes`, alt lebih deskriptif; gambar OG dan logo dibuat oleh `tools/source/make_assets.py`.
+- `configure.py` mengubah semua URL relatif di JSON-LD (termasuk array `image`), memverifikasi file gambar sosial ada, dan menolak output dengan URL relatif tersisa.
+- Product tetap tanpa Offers/Review palsu, schema tidak menjamin rich result. Hanya satu alamat fisik dealer. Target keyword lokal di halaman wilayah dan model, bukan 49 landing page kombinasi yang serupa.
+
+## Edit konten dan media
+
+Seluruh HTML bisa diedit secara langsung. Untuk regenerasi yang konsisten, data sumber tersedia dalam tools/source (cities.py, models.py, hubs.py, depth.py). Urutan regenerasi:
+
+    python tools/source/make_assets.py
+    python tools/source/build.py
+    python tools/configure.py https://USERNAME.github.io/NAMA-REPO/ --output _site
+
+`make_assets.py` membuat varian WebP di assets/img, logo 512×512 di assets/logo.png, dan 20 gambar OG 1200×630 di assets/og. `build.py` menimpa HTML, llms.txt, 404.html, dan seo/page-keyword-map.csv; simpan perubahan manual terlebih dahulu. Tanggal konten ada di `UPDATED_ISO`/`UPDATED_TEXT` (tools/source/build.py) dan `CONTENT_UPDATED` (tools/configure.py); samakan ketiganya saat memperbarui konten. CSS di assets/style.css; gambar lokal WebP di assets/img. Jangan ubah nama file tanpa memperbarui sumber.
+
+**Informasi penting sebelum publish:**
+- Pastikan hak penggunaan materi produk Honda dari PT Astra Honda Motor (lihat seo/photo-sources.json). Foto AHM disertakan sebagai referensi materi penjualan, izin publikasi tidak diverifikasi. Jika belum mendapat izin, ganti aset dengan foto milik dealer sendiri yang sah dan update keterangan. Foto CBR150R ABS 2021 berasal dari Wikimedia Commons, Chanokchon, CC BY-SA 4.0 dan telah diperkecil/diubah format WebP. Foto referensi tidak menunjukkan unit stok, tidak menunjukkan lokasi showroom, dan tidak menjamin warna/generasi tersedia.
+- Harga lokal, DP, cicilan, promo, ketersediaan, pengantaran, test ride, lembaga pembiayaan dan waktu administrasi harus dikonfirmasi. Tidak dibuat klaim palsu.
+- Sesuaikan nama dealer yang tertera di dokumen resmi bila ingin mencantumkannya sebagai identitas brand bisnis. Peta dari user menampilkan Nagamas Cemani Grogol. Website tidak diklaim sebagai situs resmi AHM.
+- Semua CTA sales: WA 081393547004 (format wa.me: 6281393547004), pesan dimulai **Halo mas Juki Yusuf,** dengan konteks halaman. Nama di tampilan adalah Mas Yusuf. WA developer 082213028718 terpisah.
+- Showroom: Jl. Sidomukti No.69, Cemani, Kec. Grogol, Kabupaten Sukoharjo, Jawa Tengah 57552. Senin–Minggu 08.00–17.00 WIB; pesan sales melalui WhatsApp 24 jam, respons sesuai ketersediaan.
+- Website design by Trimarzuki.my.id — juki.eu.org — WA: 082213028718.
+
+## QA dan SEO
+
+seo/page-keyword-map.csv: pemetaan keyword, semantic terms, intent, title, description, H1 dan schema semua halaman.
+seo/keyword-model-wilayah.csv: 49 pengecekan nama model × wilayah tanpa modifier harga (Ubersuggest Indonesia, bahasa Indonesia, 28 Desember 2026).
+seo/keyword-research.md: interpretasi hasil, perbandingan dengan riset harga sebelumnya, dan strategi SILO.
+seo/photo-sources.json: sumber, atribusi, lisensi jika diketahui.
+seo/qa-report.txt: word count, link, gambar, schema JSON parse, dan pengujian kemiripan tekstual.
+
+Klaim peringkat/traffic, nilai Core Web Vitals dan hasil deployment tidak dijanjikan sebelum website publik diukur.

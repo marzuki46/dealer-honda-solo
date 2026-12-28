@@ -1,0 +1,50 @@
+keyword,volume,sd,cpc,error
+beat solo,70,19,0,false
+scoopy solo,30,19,0,false
+vario 125 solo,10,16,0,false
+vario 160 solo,0,12,0,false
+pcx solo,10,25,0,false
+supra x 125 solo,10,5,0,false
+cbr 150r solo,0,12,0,false
+beat klaten,10,18,0,false
+scoopy klaten,10,28,0,false
+vario 125 klaten,10,17,0,false
+vario 160 klaten,0,12,0,false
+pcx klaten,0,17,0,false
+supra x 125 klaten,10,9,0,false
+cbr 150r klaten,0,12,0,false
+beat sragen,10,36,0,false
+scoopy sragen,10,18,0,false
+vario 125 sragen,0,12,0,false
+vario 160 sragen,0,12,0,false
+pcx sragen,0,17,0,false
+supra x 125 sragen,10,5,0,false
+cbr 150r sragen,0,12,0,false
+beat karanganyar,10,18,0,false
+scoopy karanganyar,0,17,0,false
+vario 125 karanganyar,0,12,0,false
+vario 160 karanganyar,0,12,0,false
+pcx karanganyar,0,17,0,false
+supra x 125 karanganyar,10,5,0,false
+cbr 150r karanganyar,0,12,0,false
+beat sukoharjo,10,18,0,false
+scoopy sukoharjo,10,18,0,false
+vario 125 sukoharjo,0,12,0,false
+vario 160 sukoharjo,0,12,0,false
+pcx sukoharjo,0,17,0,false
+supra x 125 sukoharjo,10,5,0,false
+cbr 150r sukoharjo,0,12,0,false
+beat wonogiri,0,17,0,false
+scoopy wonogiri,0,17,0,false
+vario 125 wonogiri,0,12,0,false
+vario 160 wonogiri,0,12,0,false
+pcx wonogiri,0,17,0,false
+supra x 125 wonogiri,10,5,0,false
+cbr 150r wonogiri,0,12,0,false
+beat boyolali,10,18,0,false
+scoopy boyolali,10,18,0,false
+vario 125 boyolali,10,13,0,false
+vario 160 boyolali,0,12,0,false
+pcx boyolali,0,17,0,false
+supra x 125 boyolali,0,4,0,false
+cbr 150r boyolali,0,12,0,false

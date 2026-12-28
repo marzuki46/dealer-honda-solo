@@ -1,0 +1,52 @@
+{
+  "beat": {
+    "url": "https://imagewebsite.astra-honda.com/uploads/product-draft/meta/new-thumbnail-beat-26062026-055626.png",
+    "source": "https://www.astra-honda.com/product/beat",
+    "credit": "PT Astra Honda Motor — foto referensi produk, izin publikasi perlu dikonfirmasi",
+    "width": 400,
+    "height": 300
+  },
+  "vario-160": {
+    "url": "https://imagewebsite.astra-honda.com/uploads/product-draft/meta/product-thumbnail-400x300px-6-24062026-031459.png",
+    "source": "https://www.astra-honda.com/product/vario-evo-160",
+    "credit": "PT Astra Honda Motor — foto referensi produk, izin publikasi perlu dikonfirmasi",
+    "width": 400,
+    "height": 300
+  },
+  "supra-x": {
+    "url": "https://imagewebsite.astra-honda.com/uploads/product-draft/meta/thumbnail-new-supra-x-4-04032022-102904.png",
+    "source": "https://www.astra-honda.com/product/supra-x-125-fi",
+    "credit": "PT Astra Honda Motor — foto referensi produk, izin publikasi perlu dikonfirmasi",
+    "width": 400,
+    "height": 300
+  },
+  "cbr": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/2021_Honda_CBR150R_ABS.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_Honda_CBR150R_ABS.jpg",
+    "credit": "Chanokchon / Wikimedia Commons, CC BY-SA 4.0 — foto CBR150R ABS 2021 di Thailand; diperkecil dan dikonversi WebP",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 900,
+    "height": 711
+  },
+  "scoopy": {
+    "url": "https://imagewebsite.astra-honda.com/uploads/product-draft/meta/productthumbnail400x300bk-03-1-26112026-040035.png",
+    "source": "https://www.astra-honda.com/product/scoopy",
+    "credit": "PT Astra Honda Motor — foto referensi produk, izin publikasi perlu dikonfirmasi",
+    "width": 1667,
+    "height": 1250
+  },
+  "vario-125": {
+    "url": "https://imagewebsite.astra-honda.com/uploads/product-draft/meta/sideview-advance-blue-400x300pxl-copy-07042026-080156.png",
+    "source": "https://www.astra-honda.com/product/vario-125",
+    "credit": "PT Astra Honda Motor — foto referensi produk, izin publikasi perlu dikonfirmasi",
+    "width": 1650,
+    "height": 1238
+  },
+  "pcx": {
+    "url": "https://imagewebsite.astra-honda.com/uploads/product-draft/meta/product-thumbnail-400x300-5-11022026-060058.png",
+    "source": "https://www.astra-honda.com/product/pcx",
+    "credit": "PT Astra Honda Motor — foto referensi produk, izin publikasi perlu dikonfirmasi",
+    "width": 1667,
+    "height": 1250
+  }
+}
