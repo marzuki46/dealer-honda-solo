@@ -1,6 +1,6 @@
 # Sales Motor Honda Soloraya — Mas Yusuf (v2.0)
 
-Website HTML/CSS statis, responsive, content-first, tanpa JavaScript untuk navigasi, tampilan atau konten SEO. Tersedia 20 halaman indexable serta satu 404 utility noindex. Seluruh halaman indexable berisi minimal 900 kata editorial berdasarkan QA (lihat seo/qa-report.txt). Seluruh link lokal relatif sehingga dapat dijalankan pada root domain maupun GitHub Project Pages.
+Website HTML/CSS statis, responsive, content-first. Konten dan tampilan tidak membutuhkan JavaScript; satu skrip kecil `assets/nav.js` hanya menggerakkan menu hamburger mobile dengan progressive enhancement (tanpa JS, tautan menu tetap tampil sebagai grid). Tersedia 20 halaman indexable serta satu 404 utility noindex. Seluruh halaman indexable berisi minimal 900 kata editorial berdasarkan QA (lihat seo/qa-report.txt). Seluruh link lokal relatif sehingga dapat dijalankan pada root domain maupun GitHub Project Pages.
 
 ## Cara publish paling mudah (disarankan): GitHub Actions
 
@@ -46,6 +46,8 @@ Pembaruan SEO v2.1:
 - Structured data diperkaya: `AutoDealer` + `LocalBusiness`, `image`, `logo`, `geo`, `hasMap`, `currenciesAccepted`, `employee`/`Person` Mas Yusuf, `datePublished`/`dateModified`, `primaryImageOfPage`, `author`; Product memakai `image` ganda dan `item` untuk ListItem.
 - Gambar responsif: varian WebP 480/800/1200px + `srcset`/`sizes`, alt lebih deskriptif; gambar OG dan logo dibuat oleh `tools/source/make_assets.py`.
 - `configure.py` mengubah semua URL relatif di JSON-LD (termasuk array `image`), memverifikasi file gambar sosial ada, dan menolak output dengan URL relatif tersisa.
+- Navigasi mobile: tombol hamburger 48×48px di bawah 720px, panel menu dropdown dengan target sentuh minimal 48px, tombol WhatsApp penuh, status aktif tidak hanya lewat warna, fokus keyboard terlihat, Escape/klik luar menutup menu, dan `prefers-reduced-motion` dihormati; breakpoint ≥721px tetap menampilkan navigasi horizontal. Tanpa JavaScript, tautan menu tetap tampil sebagai grid (progressive enhancement).
+- Verifikasi Google Search Console: `<meta name="google-site-verification" content="ZPu36xzNsaAJ5hO6p4DUAMT2NjtA0fvmGnyfibw-B1U">` dipasang di `<head>` seluruh 20 halaman indexable melalui `build.py`.
 - Product tetap tanpa Offers/Review palsu, schema tidak menjamin rich result. Hanya satu alamat fisik dealer. Target keyword lokal di halaman wilayah dan model, bukan 49 landing page kombinasi yang serupa.
 
 ## Edit konten dan media
@@ -56,7 +58,7 @@ Seluruh HTML bisa diedit secara langsung. Untuk regenerasi yang konsisten, data 
     python tools/source/build.py
     python tools/configure.py https://USERNAME.github.io/NAMA-REPO/ --output _site
 
-`make_assets.py` membuat varian WebP di assets/img, logo 512×512 di assets/logo.png, dan 20 gambar OG 1200×630 di assets/og. `build.py` menimpa HTML, llms.txt, 404.html, dan seo/page-keyword-map.csv; simpan perubahan manual terlebih dahulu. Tanggal konten ada di `UPDATED_ISO`/`UPDATED_TEXT` (tools/source/build.py) dan `CONTENT_UPDATED` (tools/configure.py); samakan ketiganya saat memperbarui konten. CSS di assets/style.css; gambar lokal WebP di assets/img. Jangan ubah nama file tanpa memperbarui sumber.
+`make_assets.py` membuat varian WebP di assets/img, logo 512×512 di assets/logo.png, dan 20 gambar OG 1200×630 di assets/og. `build.py` menimpa HTML, llms.txt, 404.html, dan seo/page-keyword-map.csv; simpan perubahan manual terlebih dahulu. Tanggal konten ada di `UPDATED_ISO`/`UPDATED_TEXT` (tools/source/build.py) dan `CONTENT_UPDATED` (tools/configure.py); samakan ketiganya saat memperbarui konten. CSS di assets/style.css; perilaku menu hamburger di assets/nav.js; gambar lokal WebP di assets/img. Jangan ubah nama file tanpa memperbarui sumber.
 
 **Informasi penting sebelum publish:**
 - Pastikan hak penggunaan materi produk Honda dari PT Astra Honda Motor (lihat seo/photo-sources.json). Foto AHM disertakan sebagai referensi materi penjualan, izin publikasi tidak diverifikasi. Jika belum mendapat izin, ganti aset dengan foto milik dealer sendiri yang sah dan update keterangan. Foto CBR150R ABS 2021 berasal dari Wikimedia Commons, Chanokchon, CC BY-SA 4.0 dan telah diperkecil/diubah format WebP. Foto referensi tidak menunjukkan unit stok, tidak menunjukkan lokasi showroom, dan tidak menjamin warna/generasi tersedia.
