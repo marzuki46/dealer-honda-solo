@@ -47,6 +47,7 @@ Pembaruan SEO v2.1:
 - Gambar responsif: varian WebP 480/800/1200px + `srcset`/`sizes`, alt lebih deskriptif; gambar OG dan logo dibuat oleh `tools/source/make_assets.py`.
 - `configure.py` mengubah semua URL relatif di JSON-LD (termasuk array `image`), memverifikasi file gambar sosial ada, dan menolak output dengan URL relatif tersisa.
 - Navigasi mobile: tombol hamburger 48×48px di bawah 720px, panel menu dropdown dengan target sentuh minimal 48px, tombol WhatsApp penuh, status aktif tidak hanya lewat warna, fokus keyboard terlihat, Escape/klik luar menutup menu, dan `prefers-reduced-motion` dihormati; breakpoint ≥721px tetap menampilkan navigasi horizontal. Tanpa JavaScript, tautan menu tetap tampil sebagai grid (progressive enhancement).
+- Google Tag Manager `GTM-W2R7Q94F`: skrip `gtm.js` asinkron + inisialisasi `window.dataLayer`/`gtag` di `<head>` seluruh 20 halaman indexable dan 404 (sumber: `GTM_HEAD` di `build.py`). Ini request pihak ketiga yang dapat memengaruhi skor performa dan memerlukan pemberitahuan privasi/cookie sesuai kebijakan yang berlaku.
 - Verifikasi Google Search Console: `<meta name="google-site-verification" content="ZPu36xzNsaAJ5hO6p4DUAMT2NjtA0fvmGnyfibw-B1U">` dipasang di `<head>` seluruh 20 halaman indexable melalui `build.py`.
 - Product tetap tanpa Offers/Review palsu, schema tidak menjamin rich result. Hanya satu alamat fisik dealer. Target keyword lokal di halaman wilayah dan model, bukan 49 landing page kombinasi yang serupa.
 
