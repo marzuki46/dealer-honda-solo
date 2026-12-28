@@ -146,7 +146,21 @@ def main():
     s = f.read_text(encoding='utf-8')
     s = re.sub(r'(<a id="home" href=")[^"]+(">)', lambda m: m.group(1) + html.escape(base, quote=True) + m.group(2), s)
     f.write_text(s, encoding='utf-8')
-    print(f'Configured {count} index pages at {base} -> {output}')
+    # Redirect URL lama v1 (/motor-honda/vario/) ke katalog v2; meta refresh 0 detik + link fallback.
+    legacy = output / 'motor-honda' / 'vario' / 'index.html'
+    legacy.parent.mkdir(parents=True, exist_ok=True)
+    target = urljoin(base, 'motor-honda/')
+    esc = html.escape(target, quote=True)
+    legacy.write_text(
+        '<!doctype html><html lang="id"><head><meta charset="utf-8">'
+        '<title>Motor Honda Vario — pindah ke katalog | Mas Yusuf</title>'
+        f'<link rel="canonical" href="{esc}"><meta name="robots" content="noindex,follow">'
+        f'<meta http-equiv="refresh" content="0; url={esc}">'
+        f'<script>location.replace({json.dumps(target)});</script></head>'
+        f'<body><p>Halaman Vario telah dipindahkan ke <a href="{esc}">katalog motor Honda Soloraya</a>.</p></body></html>',
+        encoding='utf-8',
+    )
+    print(f'Configured {count} index pages at {base} -> {output} (+ legacy vario redirect)')
 
 
 if __name__ == '__main__':
